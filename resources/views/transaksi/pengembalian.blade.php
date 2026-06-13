@@ -1,387 +1,252 @@
-<!-- resources/views/pengembalian/pelajar.blade.php -->
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Form Pengembalian Pelajar</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Form Pengembalian Pelajar</title>
 
-    <style>
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
 
-        *{
-            margin:0;
-            padding:0;
-            box-sizing:border-box;
-            font-family:Arial, Helvetica, sans-serif;
-        }
+body{
+    background:#a67df3;
+}
 
-        body{
-            background:#a67df3;
-        }
+.container{
+    width:900px;
+    margin:25px auto;
+    background:#b58cf3;
+    border-radius:12px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.2);
+    overflow:hidden;
+    padding-bottom:40px;
+}
 
-        .container{
-            width:850px;
-            margin:20px auto;
-            background:#b58cf3;
-            min-height:850px;
-            padding-bottom:40px;
-        }
+.header{
+    background:#7b2cf5;
+    color:white;
+    height:70px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:30px;
+    font-weight:bold;
+    position:relative;
+}
 
-        /* HEADER */
+.close{
+    position:absolute;
+    right:15px;
+    top:15px;
+    width:40px;
+    height:40px;
+    background:white;
+    color:black;
+    border-radius:8px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:25px;
+    font-weight:bold;
+    cursor:pointer;
+}
 
-        .header{
-            background:#7b2cf5;
-            color:white;
-            height:60px;
-            display:flex;
-            justify-content:center;
-            align-items:center;
-            font-size:28px;
-            font-weight:bold;
-            position:relative;
-        }
+.close:hover{
+    background:#f0f0f0;
+}
 
-        .close{
-            position:absolute;
-            right:15px;
-            top:10px;
-            width:40px;
-            height:40px;
-            background:white;
-            color:black;
-            display:flex;
-            justify-content:center;
-            align-items:center;
-            font-size:30px;
-            font-weight:bold;
-            cursor:pointer;
-        }
+.card{
+    width:720px;
+    background:#7b2cf5;
+    color:white;
+    margin:30px auto;
+    padding:18px 25px;
+    display:flex;
+    align-items:center;
+    gap:18px;
+    border-radius:12px;
+}
 
-        /* CARD */
+.logo{
+    width:60px;
+    height:70px;
+    background:white;
+    border-radius:8px;
+    overflow:hidden;
+}
 
-        .card{
-            width:600px;
-            background:#7b2cf5;
-            color:white;
-            margin:40px auto;
-            padding:15px 25px;
-            display:flex;
-            align-items:center;
-            gap:15px;
-            border-radius:10px;
-        }
+.logo img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
 
-        .logo{
-            width:45px;
-            height:60px;
-            overflow:hidden;
-            flex-shrink:0;
-            background:white;
+.card h3{
+    margin-bottom:5px;
+}
 
-            clip-path:polygon(
-                0% 0%,
-                100% 0%,
-                100% 78%,
-                75% 95%,
-                50% 100%,
-                25% 95%,
-                0% 78%
-            );
+.form-wrapper{
+    width:800px;
+    margin:auto;
+    background:#ece8f5;
+    border-radius:12px;
+    padding:30px;
+}
 
-            border:2px solid white;
-        }
+.form-group{
+    display:flex;
+    align-items:center;
+    margin-bottom:18px;
+}
 
-        .logo img{
-            width:100%;
-            height:100%;
-            object-fit:cover;
-        }
+.form-group label{
+    width:180px;
+    font-weight:bold;
+    font-size:16px;
+    color:#333;
+}
 
-        .card-text h3{
-            font-size:20px;
-            margin-bottom:5px;
-            line-height:28px;
-        }
+.form-group input{
+    flex:1;
+    height:40px;
+    border:1px solid #c7c7c7;
+    border-radius:6px;
+    padding:0 12px;
+    font-size:14px;
+}
 
-        .card-text{
-            font-size:15px;
-            line-height:22px;
-        }
+.form-group input:focus{
+    outline:none;
+    border:2px solid #7b2cf5;
+}
 
-        /* FORM */
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    margin-top:20px;
+    border-radius:8px;
+    overflow:hidden;
+}
 
-        .form-wrapper{
-            width:750px;
-            margin:20px auto;
-        }
+table th{
+    background:#7b2cf5;
+    color:white;
+    padding:12px;
+}
 
-        .top-form{
-            display:flex;
-            justify-content:space-between;
-            margin-bottom:30px;
-        }
+table td{
+    border:1px solid #ddd;
+    padding:10px;
+}
 
-        .form-left,
-        .form-right{
-            width:45%;
-        }
+table input{
+    width:100%;
+    height:38px;
+    border:1px solid #ccc;
+    border-radius:5px;
+    padding-left:10px;
+}
 
-        .form-group{
-            display:flex;
-            align-items:center;
-            margin-bottom:18px;
-        }
+.button-group{
+    margin-top:30px;
+    display:flex;
+    justify-content:center;
+    gap:15px;
+}
 
-        .form-group label{
-            width:150px;
-            font-weight:bold;
-            font-size:17px;
-        }
+.button-group button{
+    background:#7b2cf5;
+    color:white;
+    border:none;
+    padding:12px 22px;
+    border-radius:6px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
 
-        .form-group input{
-            width:220px;
-            height:38px;
-            border:1px solid #aaa;
-            padding-left:10px;
-        }
-
-        /* TABLE */
-
-        table{
-            width:100%;
-            border-collapse:collapse;
-            background:white;
-        }
-
-        table th{
-            background:#ece8f5;
-        }
-
-        table th,
-        table td{
-            border:1px solid black;
-            padding:10px;
-            text-align:center;
-        }
-
-        table input{
-            width:100%;
-            border:none;
-            height:35px;
-            padding-left:10px;
-        }
-
-        /* BUTTON */
-
-        .button-group{
-            margin-top:40px;
-            display:flex;
-            justify-content:center;
-            gap:20px;
-        }
-
-        .left-button{
-            display:flex;
-            gap:15px;
-        }
-
-        .left-button button,
-        .right-button button{
-            background:#7b2cf5;
-            color:white;
-            border:none;
-            padding:12px 18px;
-            font-weight:bold;
-            cursor:pointer;
-        }
-
-        .left-button button:hover,
-        .right-button button:hover{
-            background:#5f1ed6;
-        }
-
-    </style>
-
+.button-group button:hover{
+    background:#5f1ed6;
+    transform:translateY(-2px);
+}
+</style>
 </head>
+
 <body>
 
-    <div class="container">
+<div class="container">
 
-        <!-- HEADER -->
+<div class="header">
+    Form Pengembalian
+    <div class="close" onclick="window.location.href='/dashboard'">X</div>
+</div>
 
-        <div class="header">
-
-            Form Pengembalian Pelajar
-
-            <div class="close"
-                 onclick="window.location.href='/dashboard'">
-                X
-            </div>
-
+    <div class="card">
+        <div class="logo">
+            <img src="{{ asset('image/KSB.png') }}" alt="Logo">
         </div>
 
-        <!-- CARD -->
-
-        <div class="card">
-
-            <div class="logo">
-                <img src="{{ asset('image/KSB.png') }}" alt="Logo">
-            </div>
-
-            <div class="card-text">
-
-                <h3>PERPUSTAKAAN KABUPATEN SUMBAWA BARAT</h3>
-
-                Jl. Raya Taliwang, Kec. Taliwang,
-                Sumbawa Barat, NTB 84455
-
-            </div>
-
+        <div>
+            <h3>PERPUSTAKAAN KABUPATEN SUMBAWA BARAT</h3>
+            <p>Jl. Raya Taliwang, Kec. Taliwang, Sumbawa Barat, NTB. 84455</p>
         </div>
-
-        <!-- FORM -->
-
-        <div class="form-wrapper">
-
-            <form action="" method="POST">
-
-                @csrf
-
-                <div class="top-form">
-
-                    <!-- LEFT -->
-
-                    <div class="form-left">
-
-                        <div class="form-group">
-                            <label>No Kembali</label>
-                            <input type="text" name="no_kembali">
-                        </div>
-
-                        <div class="form-group">
-                            <label>No Pinjam</label>
-                            <input type="text" name="no_pinjam">
-                        </div>
-
-                        <div class="form-group">
-                            <label>Tgl Kembali</label>
-                            <input type="date" name="tgl_kembali">
-                        </div>
-
-                    </div>
-
-                    <!-- RIGHT -->
-
-                    <div class="form-right">
-
-                        <div class="form-group">
-                            <label>No Anggota</label>
-                            <input type="text" name="no_anggota">
-                        </div>
-
-                        <div class="form-group">
-                            <label>Terlambat</label>
-                            <input type="text" name="terlambat">
-                        </div>
-
-                        <div class="form-group">
-                            <label>Denda</label>
-                            <input type="text" name="denda">
-                        </div>
-
-                    </div>
-
-                </div>
-
-                <!-- TABLE -->
-
-                <table>
-
-                    <thead>
-
-                        <tr>
-                            <th>Kode Buku</th>
-                            <th>Judul</th>
-                            <th>Pengarang</th>
-                            <th>Penerbit</th>
-                            <th>Jumlah</th>
-                        </tr>
-
-                    </thead>
-
-                    <tbody>
-
-                        <tr>
-                            <td><input type="text"></td>
-                            <td><input type="text"></td>
-                            <td><input type="text"></td>
-                            <td><input type="text"></td>
-                            <td><input type="number"></td>
-                        </tr>
-
-                        <tr>
-                            <td><input type="text"></td>
-                            <td><input type="text"></td>
-                            <td><input type="text"></td>
-                            <td><input type="text"></td>
-                            <td><input type="number"></td>
-                        </tr>
-
-                        <tr>
-                            <td><input type="text"></td>
-                            <td><input type="text"></td>
-                            <td><input type="text"></td>
-                            <td><input type="text"></td>
-                            <td><input type="number"></td>
-                        </tr>
-
-                    </tbody>
-
-                </table>
-
-                <!-- BUTTON -->
-
-                <div class="button-group">
-
-                    <div class="left-button">
-
-                        <button type="button">
-                            Tambah
-                        </button>
-
-                        <button type="submit">
-                            Simpan
-                        </button>
-
-                        <button type="button">
-                            Ubah
-                        </button>
-
-                        <button type="button">
-                            Hapus
-                        </button>
-
-                    </div>
-
-                    <div class="right-button">
-
-                        <button type="button"
-                            onclick="window.location.href='/dashboard'">
-
-                            Keluar
-
-                        </button>
-
-                    </div>
-
-                </div>
-
-            </form>
-
-        </div>
-
     </div>
+
+<div class="form-wrapper">
+
+<form action="{{ route('pengembalian.proses') }}" method="POST">
+@csrf
+
+<div class="form-group">
+    <label>No Pinjam</label>
+    <input type="text" name="no_pinjam" required>
+</div>
+
+<div class="form-group">
+    <label>Tanggal Kembali</label>
+    <input type="date" name="tgl_kembali" required>
+</div>
+
+<div class="form-group">
+    <label>Terlambat (hari)</label>
+    <input type="text" name="terlambat" >
+</div>
+
+<div class="form-group">
+    <label>Denda</label>
+    <input type="text" name="denda" >
+</div>
+
+<table>
+<thead>
+<tr>
+    <th>Kode Buku</th>
+    <th>Judul</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+    <td><input type="text" name="kode_buku" required></td>
+    <td><input type="text" id="judul" ></td>
+</tr>
+</tbody>
+</table>
+
+<div class="button-group">
+    <button type="submit">Simpan</button>
+    <button type="button" onclick="window.location.href='/dashboard'">Keluar</button>
+</div>
+
+</form>
+
+</div>
+</div>
 
 </body>
 </html>

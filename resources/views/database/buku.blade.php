@@ -1,5 +1,3 @@
-<!-- resources/views/buku.blade.php -->
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -8,7 +6,6 @@
     <title>Form Buku</title>
 
     <style>
-
         *{
             margin:0;
             padding:0;
@@ -24,11 +21,10 @@
             width:650px;
             margin:20px auto;
             background:#b58cf3;
-            min-height:980px;
-            position:relative;
+            min-height:1200px;
+            border-radius:10px;
+            box-shadow:0 0 15px rgba(0,0,0,0.2);
         }
-
-        /* HEADER */
 
         .header{
             background:#7b2cf5;
@@ -49,271 +45,283 @@
             width:40px;
             height:40px;
             background:white;
-            color:black;
             display:flex;
             justify-content:center;
             align-items:center;
-            font-size:30px;
-            font-weight:bold;
+            font-size:25px;
             cursor:pointer;
         }
 
-        /* CARD */
+        .card{
+            width:600px;
+            background:#7b2cf5;
+            color:white;
+            margin:30px auto;
+            padding:15px;
+            display:flex;
+            gap:15px;
+            border-radius:10px;
+        }
 
-.card{
-    width:600px;
-    background:#7b2cf5;
-    color:white;
-    margin:40px auto;
-    padding:15px 25px;
-    display:flex;
-    align-items:center;
-    gap:15px;
-    border-radius:10px;
-}
+        .logo{
+            width:45px;
+            height:60px;
+            background:white;
+        }
 
-.logo{
-    width:45px;
-    height:60px;
-    overflow:hidden;
-    flex-shrink:0;
-    background:white;
-
-    /* bentuk perisai */
-    clip-path:polygon(
-        0% 0%,
-        100% 0%,
-        100% 78%,
-        75% 95%,
-        50% 100%,
-        25% 95%,
-        0% 78%
-    );
-    border:2px solid white;
-}
-
-.logo img{
-    width:100%;
-    height:100%;
-    object-fit:cover;
-}
-
-.card-text h3{
-    font-size:20px;
-    margin-bottom:5px;
-    line-height:28px;
-}
-
-.card-text{
-    font-size:15px;
-    line-height:22px;
-}
-
-        /* FORM */
+        .logo img{
+            width:100%;
+            height:100%;
+        }
 
         .form-box{
-            width:480px;
+            width:560px;
             background:#ece8f5;
             margin:20px auto;
-            padding:30px;
+            padding:25px;
+            border-radius:10px;
         }
 
         .form-group{
             display:flex;
-            align-items:center;
-            margin-bottom:16px;
+            margin-bottom:12px;
         }
 
         .form-group label{
             width:180px;
             font-weight:bold;
-            font-size:17px;
         }
 
         .form-group input{
-            width:220px;
+            flex:1;
             height:35px;
-            border:1px solid #aaa;
             padding-left:10px;
+            border:1px solid #999;
+            border-radius:5px;
         }
 
-        /* BUTTON */
+        .form-group input:focus{
+            border:1px solid #7b2cf5;
+        }
 
         .button-group{
-            margin-top:25px;
-            display:flex;
-            justify-content:center;
-            gap:15px;
+            margin-top:20px;
+            text-align:center;
         }
 
         .button-group button{
             background:#7b2cf5;
             color:white;
             border:none;
-            padding:10px 18px;
-            font-weight:bold;
+            padding:10px 20px;
+            margin:5px;
             cursor:pointer;
+            border-radius:5px;
         }
 
         .button-group button:hover{
             background:#5f1ed6;
         }
 
-        /* NAVIGATION */
+        .navigator{
+    width:560px;
+    margin:30px auto;
+    display:flex;
+    justify-content:space-evenly;
+}
 
-        .nav-button{
-            margin-top:40px;
-            display:flex;
-            justify-content:center;
-            gap:25px;
-            padding-bottom:40px;
-        }
+.navigator button{
+    width:90px;
+    height:55px;
+    font-size:34px;
+    font-weight:bold;
+    background:white;
+    border:2px solid #888;
+    cursor:pointer;
+}
 
-        .nav-button button{
-            width:70px;
-            height:45px;
-            font-size:25px;
-            font-weight:bold;
-            cursor:pointer;
-        }
-
+.navigator button:hover{
+    background:#ececec;
+}
     </style>
-
 </head>
+
 <body>
-
-    <div class="container">
-
-        <!-- HEADER -->
-        <div class="header">
-
-            Form Buku
-
-            <div class="close">
-                X
-            </div>
-
-        </div>
-
-        <!-- CARD -->
-        <div class="card">
-
-            <div class="logo">
-    <img src="{{ asset('image/KSB.png') }}" alt="Logo">
+@if(session('success'))
+<div style="width:600px;margin:20px auto;background:#d4edda;color:#155724;padding:15px;border-radius:5px;text-align:center;">
+    {{ session('success') }}
 </div>
+@endif
 
-            <div class="card-text">
-                <h3>PERPUSTAKAAN KABUPATEN SUMBAWA BARAT</h3>
-                Jl. Raya Taliwang, Kec. Taliwang, Sumbawa Barat, NTB. 84455
-            </div>
+@if ($errors->any())
+<div style="width:600px;margin:20px auto;background:#f8d7da;color:#721c24;padding:15px;border-radius:5px;">
+    <ul>
+        @foreach ($errors->all() as $error)
+            <li>{{ $error }}</li>
+        @endforeach
+    </ul>
+</div>
+@endif
 
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+        Form Buku
+        <div class="close" onclick="window.location.href='/dashboard'">X</div>
+    </div>
+
+    <!-- CARD -->
+    <div class="card">
+        <div class="logo">
+            <img src="{{ asset('image/KSB.png') }}">
         </div>
 
-        <!-- FORM -->
-        <div class="form-box">
+        <div>
+            <b>PERPUSTAKAAN KABUPATEN SUMBAWA BARAT</b><br><br>
+            JL. Raya Taliwang, Kec.Taliwang, Sumbawa Barat, NTB, 84455
+        </div>
+    </div>
 
-            <div class="form-group">
-                <label>Kode Buku</label>
-                <input type="text">
-            </div>
+    <!-- ALERT -->
+    @if(session('success'))
+        <div style="background:#d4edda;padding:10px;margin:10px;border-radius:5px;">
+            {{ session('success') }}
+        </div>
+    @endif
 
-            <div class="form-group">
-                <label>No UDC</label>
-                <input type="text">
-            </div>
+    <!-- ERROR -->
+    @if($errors->any())
+        <div style="background:#f8d7da;padding:10px;margin:10px;border-radius:5px;">
+            @foreach($errors->all() as $err)
+                <div>{{ $err }}</div>
+            @endforeach
+        </div>
+    @endif
 
-            <div class="form-group">
-                <label>No Reg</label>
-                <input type="text">
-            </div>
+    <!-- FORM -->
+    <form action="/buku/store" method="POST">
+    @csrf
 
-            <div class="form-group">
-                <label>Judul</label>
-                <input type="text">
-            </div>
+    <div class="form-box">
 
-            <div class="form-group">
-                <label>Penerbit</label>
-                <input type="text">
-            </div>
-
-            <div class="form-group">
-                <label>Pengarang</label>
-                <input type="text">
-            </div>
-
-            <div class="form-group">
-                <label>Tahun Terbit</label>
-                <input type="text">
-            </div>
-
-            <div class="form-group">
-                <label>Kota Terbit</label>
-                <input type="text">
-            </div>
-
-            <div class="form-group">
-                <label>Bahasa</label>
-                <input type="text">
-            </div>
-
-            <div class="form-group">
-                <label>Edisi</label>
-                <input type="text">
-            </div>
-
-            <div class="form-group">
-                <label>Deskripsi</label>
-                <input type="text">
-            </div>
-
-            <div class="form-group">
-                <label>ISBN</label>
-                <input type="text">
-            </div>
-
-            <div class="form-group">
-                <label>Jumlah Eksempler</label>
-                <input type="text">
-            </div>
-
-            <div class="form-group">
-                <label>Subjek Utama</label>
-                <input type="text">
-            </div>
-
-            <div class="form-group">
-                <label>Subjek Tambahan</label>
-                <input type="text">
-            </div>
-
+        <div class="form-group">
+            <label>Kode Buku</label>
+            <input type="text" name="kode_buku" required>
         </div>
 
-        <!-- BUTTON -->
-        <div class="button-group">
-
-            <button>Tambah</button>
-            <button>Simpan</button>
-            <button>Ubah</button>
-            <button>Hapus</button>
-
-            <button onclick="window.location.href='/dashboard'">
-                Keluar
-            </button>
-
+        <div class="form-group">
+            <label>No UDC</label>
+            <input type="text" name="no_udc">
         </div>
 
-        <!-- NAVIGATION -->
-        <div class="nav-button">
-
-            <button>&#9664;&#9664;</button>
-            <button>&#9664;</button>
-            <button>&#9654;</button>
-            <button>&#9654;&#9654;</button>
-
+        <div class="form-group">
+            <label>No Registrasi</label>
+            <input type="text" name="no_reg">
         </div>
+
+        <div class="form-group">
+            <label>Judul</label>
+            <input type="text" name="judul" required>
+        </div>
+
+        <div class="form-group">
+            <label>Penerbit</label>
+            <input type="text" name="penerbit">
+        </div>
+
+        <div class="form-group">
+            <label>Pengarang</label>
+            <input type="text" name="pengarang">
+        </div>
+
+        <div class="form-group">
+            <label>Tahun Terbit</label>
+            <input type="text" name="tahun_terbit">
+        </div>
+
+        <div class="form-group">
+            <label>Kota Terbit</label>
+            <input type="text" name="kota_terbit">
+        </div>
+
+        <div class="form-group">
+            <label>Bahasa</label>
+            <input type="text" name="bahasa">
+        </div>
+
+        <div class="form-group">
+            <label>Edisi</label>
+            <input type="text" name="edisi">
+        </div>
+
+        <div class="form-group">
+            <label>Deskripsi</label>
+            <input type="text" name="deskripsi">
+        </div>
+
+        <div class="form-group">
+            <label>ISBN</label>
+            <input type="text" name="isbn">
+        </div>
+
+        <div class="form-group">
+            <label>Jumlah Eksempler</label>
+            <input type="number" name="jumlah_eksempler">
+        </div>
+
+        <div class="form-group">
+            <label>Subjek Utama</label>
+            <input type="text" name="subjek_utama">
+        </div>
+
+        <div class="form-group">
+            <label>Subjek Tambahan</label>
+            <input type="text" name="subjek_tambahan">
+        </div>
+
+        
 
     </div>
+<div class="button-group">
+
+    <button type="reset">
+        Tambah
+    </button>
+
+    <button type="submit">
+        Simpan
+    </button>
+
+    <button type="button"
+        onclick="window.location.href='/buku/edit/1'">
+        Ubah
+    </button>
+
+    <button type="button"
+        onclick="if(confirm('Hapus data?')) window.location.href='/buku/delete/1'">
+        Hapus
+    </button>
+
+    <button type="button"
+        onclick="window.location.href='/dashboard'">
+        Keluar
+    </button>
+
+</div>
+
+<!-- Tombol Navigasi -->
+<div class="navigator">
+
+    <button>&#9664;&#9664;</button>
+
+    <button>&#9664;</button>
+
+    <button>&#9654;</button>
+
+    <button>&#9654;&#9654;</button>
+
+</div>
 
 </body>
 </html>

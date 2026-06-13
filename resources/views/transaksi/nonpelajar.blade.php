@@ -1,14 +1,10 @@
-<!-- resources/views/peminjaman/nonpelajar.blade.php -->
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Form Peminjaman Non Pelajar</title>
 
     <style>
-
         *{
             margin:0;
             padding:0;
@@ -21,15 +17,12 @@
         }
 
         .container{
-            width:1100px;
+            width:850px;
             margin:20px auto;
             background:#b58cf3;
             min-height:850px;
             padding-bottom:40px;
-            position:relative;
         }
-
-        /* HEADER */
 
         .header{
             background:#7b2cf5;
@@ -45,10 +38,10 @@
 
         .close{
             position:absolute;
-            right:10px;
-            top:8px;
-            width:45px;
-            height:45px;
+            right:15px;
+            top:10px;
+            width:40px;
+            height:40px;
             background:white;
             color:black;
             display:flex;
@@ -59,125 +52,88 @@
             cursor:pointer;
         }
 
-        /* CARD */
-
-.card{
-    width:600px;
-    background:#7b2cf5;
-    color:white;
-    margin:40px auto;
-    padding:15px 25px;
-    display:flex;
-    align-items:center;
-    gap:15px;
-    border-radius:10px;
-}
-
-.logo{
-    width:45px;
-    height:60px;
-    overflow:hidden;
-    flex-shrink:0;
-    background:white;
-
-    /* bentuk perisai */
-    clip-path:polygon(
-        0% 0%,
-        100% 0%,
-        100% 78%,
-        75% 95%,
-        50% 100%,
-        25% 95%,
-        0% 78%
-    );
-    border:2px solid white;
-}
-
-.logo img{
-    width:100%;
-    height:100%;
-    object-fit:cover;
-}
-
-.card-text h3{
-    font-size:20px;
-    margin-bottom:5px;
-    line-height:28px;
-}
-
-.card-text{
-    font-size:15px;
-    line-height:22px;
-}
-
-        /* TOP FORM */
-
-        .top-form{
-            width:850px;
-            margin:20px auto 40px auto;
+        .card{
+            width:600px;
+            background:#7b2cf5;
+            color:white;
+            margin:40px auto;
+            padding:15px 25px;
             display:flex;
-            justify-content:space-between;
+            align-items:center;
+            gap:15px;
+            border-radius:10px;
         }
 
-        .left-form,
-        .right-form{
+        .logo{
+            width:45px;
+            height:60px;
+            overflow:hidden;
+            flex-shrink:0;
+            background:white;
+            clip-path:polygon(
+                0% 0%,100% 0%,100% 78%,75% 95%,50% 100%,25% 95%,0% 78%
+            );
+            border:2px solid white;
+        }
+
+        .logo img{
+            width:100%;
+            height:100%;
+            object-fit:cover;
+        }
+
+        .form-wrapper{
+            width:750px;
+            margin:20px auto;
+        }
+
+        .top-form{
+            display:flex;
+            justify-content:space-between;
+            margin-bottom:30px;
+        }
+
+        .form-left,
+        .form-right{
             width:45%;
         }
 
         .form-group{
             display:flex;
             align-items:center;
-            margin-bottom:20px;
+            margin-bottom:18px;
         }
 
         .form-group label{
-            width:180px;
-            font-size:18px;
+            width:150px;
             font-weight:bold;
         }
 
         .form-group input,
         .form-group select{
-            width:250px;
-            height:40px;
-            border:1px solid #888;
+            width:220px;
+            height:38px;
+            border:1px solid #aaa;
             padding-left:10px;
-            font-size:16px;
-        }
-
-        /* TABLE */
-
-        .table-box{
-            width:950px;
-            background:white;
-            margin:0 auto;
-            padding:20px;
         }
 
         table{
             width:100%;
             border-collapse:collapse;
-        }
-
-        table th{
-            background:#ececec;
+            background:white;
         }
 
         table th,
         table td{
-            border:1px solid #555;
-            padding:15px;
+            border:1px solid black;
+            padding:10px;
             text-align:center;
         }
 
-        table input{
+        table select{
             width:100%;
             height:35px;
-            border:none;
-            padding-left:10px;
         }
-
-        /* BUTTON */
 
         .button-group{
             margin-top:40px;
@@ -186,210 +142,177 @@
             gap:20px;
         }
 
-        .button-group button{
+        button{
             background:#7b2cf5;
             color:white;
             border:none;
-            padding:15px 30px;
-            font-size:18px;
+            padding:12px 18px;
             font-weight:bold;
             cursor:pointer;
         }
-
-        .button-group button:hover{
-            background:#5e18d6;
-        }
-
     </style>
-
 </head>
+
 <body>
 
-    <div class="container">
+<div class="container">
 
-        <!-- HEADER -->
-        <div class="header">
+    <div class="header">
+        Form Peminjaman Non Pelajar
+        <div class="close">X</div>
+    </div>
 
-            Form Peminjaman Non Pelajar
-
-            <div class="close">
-                X
-            </div>
-
+    <div class="card">
+        <div class="logo">
+            <img src="{{ asset('image/KSB.png') }}">
         </div>
-
-        <!-- CARD -->
-        <div class="card">
-
-            <div class="logo"></div>
-
-            <div class="card-text">
-
-                <h3>
-                    PERPUSTAKAAN KABUPATEN SUMBAWA BARAT
-                </h3>
-
-                JL. Raya Taliwang, Kec.Taliwang,
-                Sumbawa Barat, NTB, 84455
-
-            </div>
-
+        <div class="card-text">
+            <h3>PERPUSTAKAAN KABUPATEN SUMBAWA BARAT</h3>
         </div>
+    </div>
 
-        <!-- FORM -->
+    <div class="form-wrapper">
 
-        <form action="" method="POST">
+        <form action="/peminjaman/store" method="POST">
+        @csrf
 
-            @csrf
+        <div class="top-form">
 
-            <div class="top-form">
+            <div class="form-left">
 
-                <!-- LEFT -->
-
-                <div class="left-form">
-
-                    <div class="form-group">
-                        <label>No Pinjam</label>
-                        <input type="text" name="no_pinjam">
-                    </div>
-
-                    <div class="form-group">
-                        <label>Tanggal Pinjam</label>
-                        <input type="date" name="tanggal_pinjam">
-                    </div>
-
-                    <div class="form-group">
-                        <label>Tanggal Kembali</label>
-                        <input type="date" name="tanggal_kembali">
-                    </div>
-
+                <div class="form-group">
+                    <label>No Pinjam</label>
+                    <input type="text" name="no_pinjam">
                 </div>
 
-                <!-- RIGHT -->
+                <div class="form-group">
+                    <label>Tanggal Pinjam</label>
+                    <input type="date" name="tanggal_pinjam">
+                </div>
 
-                <div class="right-form">
+                <div class="form-group">
+                    <label>Tanggal Kembali</label>
+                    <input type="date" name="tanggal_kembali">
+                </div>
 
-                    <div class="form-group">
-                        <label>No Anggota</label>
-                        <input type="text" name="no_anggota">
-                    </div>
+            </div>
 
-                    <div class="form-group">
+            <div class="form-right">
 
-                        <label>Kode Petugas</label>
+                <!-- 🔥 FILTER NON PELAJAR -->
+                <div class="form-group">
+                    <label>Anggota</label>
+                    <select name="no_anggota">
+                        <option value="">-- Pilih Anggota --</option>
+                        @foreach($anggota as $a)
+                            @if($a->jenis == 'nonpelajar')
+                                <option value="{{ $a->no_anggota }}">
+                                    {{ $a->nama }}
+                                </option>
+                            @endif
+                        @endforeach
+                    </select>
+                </div>
 
-                        <select name="kode_petugas">
+                <div class="form-group">
+                    <label>Kode Petugas</label>
+                    <select name="kode_petugas">
+                        <option value="">-- Pilih --</option>
+                        <option value="PTG001">PTG001</option>
+                        <option value="PTG002">PTG002</option>
+                    </select>
+                </div>
 
-                            <option value="">
-                                -- Pilih --
-                            </option>
+            </div>
 
-                            <option value="PTG001">
-                                PTG001
-                            </option>
+        </div>
 
-                            <option value="PTG002">
-                                PTG002
-                            </option>
+        <table>
+            <thead>
+                <tr>
+                    <th>Kode Buku</th>
+                    <th>Judul</th>
+                    <th>Pengarang</th>
+                    <th>Penerbit</th>
+                    <th>Jumlah</th>
+                </tr>
+            </thead>
 
+            <tbody>
+                <tr>
+                    <td>
+                        <select name="kode_buku">
+                            <option value=""> </option>
+                            @foreach($buku as $b)
+                                <option value="{{ $b->kode_buku }}">
+                                    {{ $b->kode_buku }}
+                                </option>
+                            @endforeach
                         </select>
+                    </td>
+                    <td><select name="judul">
+                        <option value=""> </option>
+                            @foreach($buku as $b)
+                                <option value="{{ $b->judul }}">
+                                    {{ $b->judul }}
+                                </option>
+                            @endforeach
+                        </select></td>
 
-                    </div>
+                    <td><select name="pengarang">
+                        <option value=""> </option>
+                            @foreach($buku as $b)
+                                <option value="{{ $b->pengarang }}">
+                                    {{ $b->pengarang }}
+                                </option>
+                            @endforeach
+                        </select></td>
 
-                </div>
+                    <td><select name="penerbit">
+                        <option value=""> </option>
+                            @foreach($buku as $b)
+                                <option value="{{ $b->penerbit }}">
+                                    {{ $b->penerbit }}
+                                </option>
+                            @endforeach
+                        </select></td>
+                    <td><input type="number" name="jumlah"></td>
+                </tr>
+            </tbody>
+        </table>
 
-            </div>
+<div class="button-group">
 
-            <!-- TABLE -->
+    <button type="reset">
+        Tambah
+    </button>
 
-            <div class="table-box">
+    <button type="submit">
+        Simpan
+    </button>
 
-                <table>
+    <button type="button"
+        onclick="window.location.href='/buku/edit/1'">
+        Ubah
+    </button>
 
-                    <thead>
+    <button type="button"
+        onclick="if(confirm('Hapus data?')) window.location.href='/buku/delete/1'">
+        Hapus
+    </button>
 
-                        <tr>
-                            <th>Kode Buku</th>
-                            <th>Judul</th>
-                            <th>Pengarang</th>
-                            <th>Penerbit</th>
-                            <th>Jumlah</th>
-                        </tr>
+    <button type="button"
+        onclick="window.location.href='/dashboard'">
+        Keluar
+    </button>
 
-                    </thead>
-
-                    <tbody>
-
-                        <tr>
-                            <td><input type="text"></td>
-                            <td><input type="text"></td>
-                            <td><input type="text"></td>
-                            <td><input type="text"></td>
-                            <td><input type="number"></td>
-                        </tr>
-
-                        <tr>
-                            <td><input type="text"></td>
-                            <td><input type="text"></td>
-                            <td><input type="text"></td>
-                            <td><input type="text"></td>
-                            <td><input type="number"></td>
-                        </tr>
-
-                        <tr>
-                            <td><input type="text"></td>
-                            <td><input type="text"></td>
-                            <td><input type="text"></td>
-                            <td><input type="text"></td>
-                            <td><input type="number"></td>
-                        </tr>
-
-                        <tr>
-                            <td><input type="text"></td>
-                            <td><input type="text"></td>
-                            <td><input type="text"></td>
-                            <td><input type="text"></td>
-                            <td><input type="number"></td>
-                        </tr>
-
-                    </tbody>
-
-                </table>
-
-            </div>
-
-            <!-- BUTTON -->
-
-            <div class="button-group">
-
-                <button type="button">
-                    Tambah
-                </button>
-
-                <button type="submit">
-                    Simpan
-                </button>
-
-                <button type="button">
-                    Ubah
-                </button>
-
-                <button type="button">
-                    Hapus
-                </button>
-
-                <button type="button"
-                        onclick="window.location.href='/dashboard'">
-
-                    Keluar
-
-                </button>
-
-            </div>
+</div>
 
         </form>
 
     </div>
+
+</div>
 
 </body>
 </html>

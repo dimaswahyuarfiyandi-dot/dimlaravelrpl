@@ -1,339 +1,218 @@
-<!-- resources/views/laporan/anggota.blade.php -->
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Laporan Anggota</title>
+<meta charset="UTF-8">
+<title>Laporan Anggota</title>
 
-    <style>
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
 
-        *{
-            margin:0;
-            padding:0;
-            box-sizing:border-box;
-            font-family:Arial, Helvetica, sans-serif;
-        }
+body{
+    background:#2f2f2f;
+}
 
-        body{
-            background:#d9d9d9;
-        }
+.container{
+    width:1350px;
+    min-height:950px;
+    margin:auto;
+    background:#b59cf3;
+    position:relative;
+}
 
-        .container{
-            width:950px;
-            margin:30px auto;
-            background:#b58cf3;
-            min-height:900px;
-            padding-bottom:50px;
-            position:relative;
-        }
+.header{
+    width:100%;
+    height:70px;
+    background:#7b2cf5;
+}
 
-        /* HEADER */
-
-        .header{
-            background:#7b2cf5;
-            height:60px;
-            position:relative;
-        }
-
-        .close{
-            position:absolute;
-            right:10px;
-            top:8px;
-            width:40px;
-            height:40px;
-            background:white;
-            color:black;
-            display:flex;
-            justify-content:center;
-            align-items:center;
-            font-size:30px;
-            font-weight:bold;
-            cursor:pointer;
-        }
-
-        /* CARD */
+.close{
+    position:absolute;
+    top:0;
+    right:0;
+    width:45px;
+    height:45px;
+    background:white;
+    border:2px solid black;
+    font-size:35px;
+    font-weight:bold;
+    text-align:center;
+    line-height:40px;
+    cursor:pointer;
+}
 
 .card{
-    width:600px;
+    width:900px;
+    margin:40px auto;
     background:#7b2cf5;
     color:white;
-    margin:40px auto;
-    padding:15px 25px;
+    padding:15px;
     display:flex;
     align-items:center;
-    gap:15px;
-    border-radius:10px;
 }
 
 .logo{
-    width:45px;
-    height:60px;
-    overflow:hidden;
-    flex-shrink:0;
+    width:70px;
+    height:80px;
     background:white;
-
-    /* bentuk perisai */
-    clip-path:polygon(
-        0% 0%,
-        100% 0%,
-        100% 78%,
-        75% 95%,
-        50% 100%,
-        25% 95%,
-        0% 78%
-    );
-    border:2px solid white;
+    margin-right:15px;
 }
 
 .logo img{
     width:100%;
     height:100%;
-    object-fit:cover;
 }
 
-.card-text h3{
-    font-size:20px;
+.card h3{
+    font-size:22px;
     margin-bottom:5px;
-    line-height:28px;
 }
 
-.card-text{
-    font-size:15px;
-    line-height:22px;
+.alamat{
+    font-size:14px;
 }
 
-        /* TITLE */
+.title{
+    text-align:center;
+    font-size:22px;
+    font-weight:bold;
+    text-decoration:underline;
+    margin-top:20px;
+}
 
-        .title{
-            text-align:center;
-            font-size:32px;
-            font-weight:bold;
-            margin-top:20px;
-            margin-bottom:40px;
-            text-decoration:underline;
-        }
+.tanggal{
+    margin-left:70px;
+    margin-top:50px;
+    font-size:18px;
+    font-weight:bold;
+}
 
-        /* DATE */
+.table-box{
+    width:1100px;
+    margin:30px auto;
+    background:white;
+}
 
-        .tanggal{
-            margin-left:60px;
-            margin-bottom:20px;
-            font-size:20px;
-            font-weight:bold;
-        }
+table{
+    width:100%;
+    border-collapse:collapse;
+}
 
-        /* TABLE */
+table th,
+table td{
+    border:2px solid black;
+    padding:12px;
+    text-align:center;
+    height:60px;
+}
 
-        .table-box{
-            width:840px;
-            background:white;
-            margin:0 auto;
-            padding:20px;
-        }
+table th{
+    background:#f3f3f3;
+}
 
-        table{
-            width:100%;
-            border-collapse:collapse;
-        }
+.ttd{
+    width:300px;
+    margin-left:auto;
+    margin-right:120px;
+    text-align:center;
+    margin-top:70px;
+    font-size:18px;
+    line-height:40px;
+}
 
-        table th{
-            background:#ececec;
-            font-size:18px;
-        }
+.nama{
+    margin-top:90px;
+}
 
-        table th,
-        table td{
-            border:2px solid #555;
-            padding:15px;
-            text-align:center;
-        }
-
-        table td{
-            height:70px;
-        }
-
-        /* SIGNATURE */
-
-        .signature{
-            width:280px;
-            margin-left:auto;
-            margin-right:70px;
-            margin-top:60px;
-            text-align:center;
-            font-size:22px;
-            line-height:45px;
-        }
-
-        .name{
-            margin-top:100px;
-        }
-
-        /* BUTTON */
-
-        .button-group{
-            margin-top:40px;
-            display:flex;
-            justify-content:center;
-            gap:20px;
-        }
-
-        .button-group button{
-            background:#7b2cf5;
-            color:white;
-            border:none;
-            padding:15px 25px;
-            font-size:18px;
-            font-weight:bold;
-            cursor:pointer;
-        }
-
-        .button-group button:hover{
-            background:#5f1ed6;
-        }
-
-    </style>
-
+.button-group{
+    display:none;
+}
+</style>
 </head>
+
 <body>
 
-    <div class="container">
+<div class="container">
 
-        <!-- HEADER -->
-
-        <div class="header">
-
-            <div class="close">
-                X
-            </div>
-
-        </div>
-
-        <!-- CARD -->
-
-        <div class="card">
-
-            <div class="logo">
-    <img src="{{ asset('image/KSB.png') }}" alt="Logo">
+<div class="header">
+<div class="close" onclick="window.location.href='/dashboard'">X</div>
 </div>
 
-            <div class="card-text">
+<div class="card">
 
-                <h3>
-                    PERPUSTAKAAN KABUPATEN SUMBAWA BARAT
-                </h3>
-
-                Jl. Taliwang, kec.Taliwang,
-                Sumbawa Barat, NTB 84455
-
-            </div>
-
-        </div>
-
-        <!-- TITLE -->
-
-        <div class="title">
-            Laporan Anggota Perpustakaan
-        </div>
-
-        <!-- DATE -->
-
-        <div class="tanggal">
-            Tanggal : {{ date('d-m-Y') }}
-        </div>
-
-        <!-- TABLE -->
-
-        <div class="table-box">
-
-            <table>
-
-                <thead>
-
-                    <tr>
-                        <th>No Anggota</th>
-                        <th>Nama</th>
-                        <th>NIM/NIS/NIK</th>
-                        <th>Sklh/Pkrjn</th>
-                        <th>Alamat</th>
-                        <th>No.Telp</th>
-                    </tr>
-
-                </thead>
-
-                <tbody>
-
-                    <tr>
-                        <td>AG001</td>
-                        <td>Ahmad</td>
-                        <td>221001</td>
-                        <td>SMAN 1 Taliwang</td>
-                        <td>Taliwang</td>
-                        <td>08123456789</td>
-                    </tr>
-
-                    <tr>
-                        <td>AG002</td>
-                        <td>Siti</td>
-                        <td>221002</td>
-                        <td>Mahasiswa</td>
-                        <td>Brang Rea</td>
-                        <td>08129876543</td>
-                    </tr>
-
-                    <tr>
-                        <td>AG003</td>
-                        <td>Rina</td>
-                        <td>320112233</td>
-                        <td>Guru</td>
-                        <td>Seteluk</td>
-                        <td>082211223344</td>
-                    </tr>
-
-                    <tr>
-                        <td>AG004</td>
-                        <td>Budi</td>
-                        <td>99887766</td>
-                        <td>Karyawan</td>
-                        <td>Maluk</td>
-                        <td>085266778899</td>
-                    </tr>
-
-                </tbody>
-
-            </table>
-
-        </div>
-
-        <!-- SIGNATURE -->
-
-        <div class="signature">
-
-            Mengetahui,<br>
-            Kepala Perpustakaan
-
-            <div class="name">
-                (Erna Idawaty)
-            </div>
-
-        </div>
-
-        <!-- BUTTON -->
-
-        <div class="button-group">
-
-            <button onclick="window.print()">
-                Cetak
-            </button>
-
-            <button onclick="window.location.href='/dashboard'">
-                Keluar
-            </button>
-
-        </div>
-
+    <div class="logo">
+        <img src="{{ asset('image/KSB.png') }}">
     </div>
+
+    <div>
+        <h3>PERPUSTAKAAN KABUPATEN SUMBAWA BARAT</h3>
+        <div class="alamat">
+            Jl. Raya Taliwang, Kec. Taliwang, Sumbawa Barat, NTB. 84455
+        </div>
+    </div>
+
+</div>
+
+
+<div class="title">
+Laporan Data Anggota
+</div>
+<div class="tanggal">
+    Tanggal : ........
+</div>
+<div class="table-box">
+
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>No Anggota</th>
+<th>Nama</th>
+<th>Jenis</th>
+<th>Alamat</th>
+<th>No Telp</th>
+<th>Tanggal Daftar</th>
+</tr>
+</thead>
+
+<tbody>
+
+@foreach($data as $a)
+<tr>
+<td>{{ $loop->iteration }}</td>
+<td>{{ $a->no_anggota }}</td>
+<td>{{ $a->nama }}</td>
+<td>{{ $a->jenis }}</td>
+<td>{{ $a->alamat }}</td>
+<td>{{ $a->telp1 }}</td>
+<td>{{ $a->tanggal_daftar }}</td>
+</tr>
+@endforeach
+
+</tbody>
+</table>
+
+</div>
+
+<div class="button-group">
+<button onclick="window.print()">Cetak</button>
+<button onclick="window.location.href='/dashboard'">Keluar</button>
+</div>
+
+<div class="ttd">
+    Mengetahui,<br>
+    Kepala Perpustakaan
+
+    <div class="nama">
+        (Erna Idawaty)
+    </div>
+</div>
+</div>
+
 
 </body>
 </html>

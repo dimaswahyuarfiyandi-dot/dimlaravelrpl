@@ -184,10 +184,10 @@
             </button>
 
             <div class="dropdown" id="fileMenu">
-                <a href="/login">
+                <a href="/auth/login">
     Login
 </a>
-                <a href="/login">
+                <a href="/">
     Logout
 </a>
                 <a href="#">Exit</a>
